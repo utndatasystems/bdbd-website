@@ -344,12 +344,20 @@ body.edition-2026 .home-facts dd {
 
 body.edition-2026 {
   .program-jump,
+  .program-schedule,
+  .program-contacts {
+    font-size: 0.875rem;
+    font-weight: 400;
+  }
+
+  .program-jump,
   .program-schedule {
-    --program-accent: color-mix(in srgb, var(--global-theme-color) 75%, var(--global-text-color));
     --program-muted: color-mix(in srgb, var(--global-text-color) 67%, var(--global-bg-color));
   }
 
   .program-jump {
+    --program-accent: color-mix(in srgb, var(--global-theme-color) 75%, var(--global-text-color));
+
     display: flex;
     flex-wrap: wrap;
     column-gap: clamp(0.9rem, 3vw, 1.75rem);
@@ -360,8 +368,6 @@ body.edition-2026 {
     a {
       padding-block: 0.45rem;
       color: var(--program-muted);
-      font-size: 0.875rem;
-      font-weight: 500;
 
       &:hover {
         color: var(--program-accent);
@@ -373,26 +379,35 @@ body.edition-2026 {
   }
 
   .program-schedule {
-    --program-time-width: 7.5rem;
-    --program-column-gap: clamp(0.8rem, 2vw, 1.5rem);
-    --program-inset: clamp(0.8rem, 2.5vw, 1.4rem);
+    --program-time-width: 6.25rem;
+    --program-column-gap: clamp(0.75rem, 1.6vw, 1.1rem);
+    --program-inset: 0.8rem;
+    --program-band: color-mix(in srgb, var(--global-text-color) 6%, var(--global-bg-color));
+    --program-sticky-top: 6rem;
 
-    border: 1px solid var(--global-divider-color);
-    border-radius: 0.5rem;
+    border-bottom: 1px solid var(--global-divider-color);
 
     > * + * {
       border-top: 1px solid var(--global-divider-color);
     }
 
     [id] {
-      scroll-margin-top: 6rem;
+      scroll-margin-top: var(--program-sticky-top);
+    }
+
+    a {
+      color: var(--global-text-color);
+
+      &:hover {
+        box-shadow: none;
+      }
     }
 
     h2,
     h3 {
       margin: 0;
-      font-weight: 700;
-      line-height: 1.3;
+      font-weight: inherit;
+      line-height: 1.35;
     }
   }
 
@@ -405,18 +420,13 @@ body.edition-2026 {
 
   .program-columns {
     padding-block: 0.65rem;
-    border-radius: 0.45rem 0.45rem 0 0;
-    background: color-mix(in srgb, var(--global-text-color) 4%, var(--global-bg-color));
+    border-top: 1px solid var(--global-divider-color);
+    background: var(--program-band);
     color: var(--program-muted);
-    font-size: 0.8rem;
-    font-weight: 600;
   }
 
   .program-time {
     align-self: start;
-    color: var(--program-muted);
-    font-size: 0.875rem;
-    font-weight: 500;
     font-variant-numeric: tabular-nums;
     line-height: 1.5;
     white-space: nowrap;
@@ -424,70 +434,61 @@ body.edition-2026 {
 
   .program-event {
     align-items: baseline;
-    padding-block: 0.65rem;
-    color: var(--program-muted);
-    font-size: 0.9rem;
+    padding-block: 0.95rem;
+    background: var(--program-band);
   }
 
   .program-event-location {
     display: block;
     margin-top: 0.15rem;
-    font-size: 0.875rem;
-  }
-
-  .program-keynote {
-    position: relative;
-    padding-block: 1rem;
-
-    &::before {
-      position: absolute;
-      inset: -1px auto auto 0;
-      width: 2.25rem;
-      height: 2px;
-      background: var(--program-accent);
-      content: "";
-    }
-
-    h2 {
-      font-size: clamp(1.35rem, 3vw, 1.75rem);
-      text-wrap: balance;
-    }
-  }
-
-  .program-keynote-label,
-  .program-session-label {
-    display: block;
-    margin: 0 0 0.3rem;
     color: var(--program-muted);
-    font-size: 0.78rem;
-    font-weight: 600;
-    letter-spacing: 0.02em;
-    line-height: 1.5;
   }
 
-  .program-keynote-label {
-    color: var(--program-accent);
+  .program-event a,
+  .program-abstract-body a {
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
   }
 
   .program-session-header {
-    padding-block: 1.1rem;
+    position: sticky;
+    inset-block-start: var(--program-sticky-top);
+    z-index: 2;
+    padding-block: 0.85rem;
     border-bottom: 1px solid var(--global-divider-color);
-    background: color-mix(in srgb, var(--global-theme-color) 9%, var(--global-bg-color));
+    background: var(--program-band);
+
+    .program-time {
+      align-self: center;
+    }
+  }
+
+  .program-session-title {
+    container-type: inline-size;
 
     h2 {
-      font-size: clamp(1.25rem, 3vw, 1.55rem);
-      text-wrap: pretty;
+      font-size: clamp(0.875rem, 4.65cqi, 1.25rem);
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      overflow-x: auto;
     }
   }
 
   .program-talk-list {
-    margin: 0;
+    margin-block: 0;
+    margin-inline: calc(var(--program-inset) + var(--program-time-width) + var(--program-column-gap)) var(--program-inset);
     padding: 0;
     list-style: none;
+
+    .program-time {
+      display: block;
+      margin-bottom: 0.35rem;
+      color: var(--program-muted);
+    }
   }
 
   .program-talk {
-    padding-block: 0.85rem;
+    padding-block: 1.05rem;
   }
 
   .program-talk + .program-talk {
@@ -495,20 +496,23 @@ body.edition-2026 {
   }
 
   .program-talk-title {
-    font-size: 1.025rem;
+    font-size: 1rem;
     text-wrap: pretty;
     overflow-wrap: anywhere;
   }
 
   .program-talk-byline {
-    margin: 0.25rem 0 0;
+    margin: 0.4rem 0 0;
     color: var(--program-muted);
-    font-size: 0.9rem;
   }
 
   .program-talk-speaker {
     color: var(--global-text-color);
-    font-weight: 500;
+  }
+
+  .program-talk-affiliation {
+    display: block;
+    font-style: italic;
   }
 
   .program-talk-actions {
@@ -533,14 +537,9 @@ body.edition-2026 {
       padding: 0.2rem 0.5rem;
       border: 1px solid var(--global-divider-color);
       border-radius: 4px;
-      color: var(--global-text-color);
-      font-size: 0.8rem;
-      font-weight: 500;
 
       &:hover {
         border-color: currentColor;
-        color: var(--program-accent);
-        box-shadow: none;
       }
     }
   }
@@ -554,13 +553,11 @@ body.edition-2026 {
       width: fit-content;
       color: var(--program-muted);
       cursor: pointer;
-      font-size: 0.85rem;
-      font-weight: 500;
       line-height: 1.75rem;
 
       &:hover,
       &:focus-visible {
-        color: var(--program-accent);
+        color: var(--global-text-color);
       }
     }
   }
@@ -568,12 +565,12 @@ body.edition-2026 {
   .program-abstract-body {
     max-inline-size: 68ch;
     margin-top: 0.35rem;
-    font-size: 0.9rem;
     line-height: 1.6;
     overflow-wrap: anywhere;
 
     .program-talk-references {
-      margin-bottom: 0.25rem;
+      margin: 0.85rem 0 0.25rem;
+      color: var(--program-muted);
     }
 
     > :last-child {
@@ -597,12 +594,11 @@ body.edition-2026 {
     margin-top: 1.75rem;
     padding-top: 1rem;
     border-top: 1px solid var(--global-divider-color);
-    font-size: 0.875rem;
 
     h2 {
       margin: 0 0 0.45rem;
       font-size: 1rem;
-      font-weight: 700;
+      font-weight: inherit;
     }
 
     ul {
@@ -649,25 +645,24 @@ body.edition-2026 .home-button-primary:hover {
 
       a {
         padding-block: 0.35rem;
-        font-size: 0.8rem;
       }
     }
 
     .program-slot {
       grid-template-columns: minmax(0, 1fr);
-      row-gap: 0.2rem;
+      row-gap: 0.3rem;
     }
 
     .program-schedule > .program-columns {
       display: none;
-
-      + .program-event {
-        border-top: 0;
-      }
     }
 
     .program-event {
-      padding-block: 0.5rem;
+      padding-block: 0.65rem;
+    }
+
+    .program-talk-list {
+      margin-inline: var(--program-inset);
     }
   }
 

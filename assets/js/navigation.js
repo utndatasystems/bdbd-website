@@ -41,3 +41,20 @@ document.querySelectorAll(".navbar-toggler[aria-controls]").forEach((button) => 
     }
   });
 });
+
+const programSchedule = document.querySelector(".edition-2026 .program-schedule");
+const fixedNavbar = document.querySelector("#navbar.fixed-top");
+
+if (programSchedule && fixedNavbar) {
+  const alignProgramHeaders = () => {
+    const navbarBottom = fixedNavbar.getBoundingClientRect().bottom;
+    programSchedule.style.setProperty("--program-sticky-top", `${navbarBottom}px`);
+  };
+
+  alignProgramHeaders();
+  if ("ResizeObserver" in window) {
+    new ResizeObserver(alignProgramHeaders).observe(fixedNavbar);
+  } else {
+    window.addEventListener("resize", alignProgramHeaders);
+  }
+}
