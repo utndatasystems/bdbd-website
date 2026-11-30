@@ -14,21 +14,14 @@ ninja.data = [{
           description: "",
           section: "Navigation",
           handler: () => {
-            window.location.href = "/2026/call-for-abstracts/";
+            window.location.href = "/2025/call-for-abstracts/";
           },
         },{id: "nav-call-for-abstracts",
           title: "Call for Abstracts",
           description: "",
           section: "Navigation",
           handler: () => {
-            window.location.href = "/2025/call-for-abstracts/";
-          },
-        },{id: "nav-program",
-          title: "Program",
-          description: "",
-          section: "Navigation",
-          handler: () => {
-            window.location.href = "/2026/program/";
+            window.location.href = "/2026/call-for-abstracts/";
           },
         },{id: "nav-program",
           title: "Program",
@@ -37,12 +30,12 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/2025/program/";
           },
-        },{id: "nav-participation",
-          title: "Participation",
-          description: "",
+        },{id: "nav-program",
+          title: "Program",
+          description: "October 26, 2026 · Carl Friedrich von Siemens Stiftung, Munich",
           section: "Navigation",
           handler: () => {
-            window.location.href = "/2026/participation/";
+            window.location.href = "/2026/program/";
           },
         },{id: "nav-participation",
           title: "Participation",
@@ -50,6 +43,13 @@ ninja.data = [{
           section: "Navigation",
           handler: () => {
             window.location.href = "/2025/participation/";
+          },
+        },{id: "nav-participation",
+          title: "Participation",
+          description: "",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/2026/participation/";
           },
         },{id: "news-our-website-is-now-live",
           title: 'Our website is now live.',
