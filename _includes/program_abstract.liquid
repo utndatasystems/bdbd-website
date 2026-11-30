@@ -1,0 +1,11 @@
+{% assign submission = site.data.program_abstracts_2026[include.talk] %}
+<details class="program-talk-abstract">
+  <summary>Abstract</summary>
+  <div class="program-abstract-body">
+    {{ submission.abstract | markdownify }}
+    {% if submission.references %}
+      <p class="program-talk-references"><strong>References</strong></p>
+      {{ submission.references | markdownify }}
+    {% endif %}
+  </div>
+</details>

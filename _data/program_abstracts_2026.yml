@@ -1,0 +1,128 @@
+christoph-mayer:
+  abstract: |-
+    In this talk, we present CorrBound, a cardinality estimator that exploits the correlations between the join columns across and within relations. The state-of-the-art estimators do not observe such correlations and can therefore yield poor estimates. By explicitly accounting for correlations, CorrBound can significantly improve the accuracy of cardinality estimation.
+
+    CorrBound supports multi-join queries (acyclic or cyclic) with conjunctions of equality and range predicates and group-by clauses. Its estimate is the optimal solution of a linear program whose constraints encode data statistics and Shannon inequalities. It uses a new information inequality that captures the intra- and inter-relation correlations of join columns and uses the generalized inner product of degree vectors of join columns. This inequality also captures the lp-norm inequality used by the state-of-the-art estimator LpBound.
+
+    The inequality comes with a high-dimensionality challenge: managing the cardinality tensor defined by the generalized inner products of many large degree vectors. To keep the estimation time feasible, CorrBound uses two compression techniques that retain the accuracy of the inner products: sketches of degree vectors and low-rank decomposition of the cardinality tensor.
+
+    We evaluate CorrBound against traditional, pessimistic, and machine learning-based estimators on the JOBlight, STATS, and subgraph matching benchmarks. Our main finding is that CorrBound can be more accurate than the state of the art while maintaining a low estimation time.
+  references: |-
+    - [CorrBound: Cardinality Estimation Accounting for Inter- and Intra-relation Correlations](https://dl.acm.org/doi/10.1145/3786633)
+
+thomas-neumann:
+  abstract: |-
+    The SQL IN expression is widely used but surprisingly difficult to evaluate. In the general case, the SQL standard requires the DBMS to differentiate between FALSE and NULL when evaluating these predicates, which greatly complicates the implementation. As we have shown in [CIDR26], no sub-quadratic algorithm exists unless SAT can be solved substantially faster than by exhaustive search.
+
+    Despite this negative result, efficient implementations are possible, at least for the cases common in practice. Queries where the number of NULL values on the build side is low and where the number of columns is small can be evaluated efficiently. By combining a classical hash table to answer TRUE with a hash-based grid structure to differentiate between FALSE and NULL, we can mostly avoid scanning candidates during evaluation. For example, typical lookup queries with four columns and no NULL values in the IN clause can be evaluated in linear time, even in the presence of NULL values on the probe side.
+
+    Our approach makes general IN clauses practical and efficient for typical query shapes, and gracefully degrades for more exotic inputs. Compared to previous approaches, it improves query performance by up to a factor of 50 in our experiments.
+  references: |-
+    - [On the Vexing Difficulty of Evaluating IN Predicates](https://vldb.org/cidrdb/2026/on-the-vexing-difficulty-of-evaluating-in-predicates.html)
+
+clemens-ruck:
+  abstract: |-
+    SQL lambda functions enable users to customise hard-coded operators and are injected into the query plan during query processing. However, evaluating lambda functions during semantic analysis prevents them from being stored and impedes their flexible use, which is required for meta-programming or model management for machine learning.
+
+    We present higher-order SQL lambda functions that enable the storage of function-like data in database tables. First, this paper outlines their theoretical conception in terms of typing and querying within a map operator and standard SQL. Next, we present the implementation based on PostgreSQL's variable-length data structure for storage and user-defined C extensions for efficient querying. The implemented operator first unrolls higher-order lambda functions into their first-order form, before applying the functions to data tuples. The evaluation demonstrates that stored higher-order lambda functions outperform the execution of the equivalent hand-written SQL statements. By storing, retrieving, composing and evaluating functional values, higher-order SQL lambda functions take a step towards the practical application of theoretical meta-programming and enable the comparison of model functions for machine learning.
+  references: |-
+    - [Functions Become Data: Implementing Higher-Order SQL Lambda Functions](https://2027.sigmodconf.hosting.acm.org/sigmod_papers.shtml#:~:text=Functions%20Become%20Data%3A%20Implementing%20Higher%2DOrder%20SQL%20Lambda%20Functions) — Clemens Ruck and Maximilian E. Schüle, accepted at SIGMOD 2027.
+
+senad-leandro-lemes-galera:
+  abstract: |-
+    GPU working sets have outgrown GPU memory, so applications must  oversubscribe it, keeping only hot data on the GPU. NVIDIA's Unified Virtual Memory (UVM) supports oversubscription, but its performance degrades once data exceeds the GPU's memory. This stems from its fault-driven data placement, wasting interconnect bandwidth, and underutilizing the GPU. This raises the question: can UVM oversubscription become practical on stock GPUs, exploiting GPU memory speed and minimizing wasted interconnect bandwidth, without placement hints, profiling runs, or application changes?
+
+    To this end, we present Ember, a UVM management framework for oversubscribed workloads. Ember introduces a hybrid address space; allocations start as mapped into host memory, omitting data migration. Ember’s counter-driven region promotion uses GPU's hardware counters to fetch hot regions to the GPU, its decay-based eager reclamation proactively evicts cold regions in batches, while via online region re-placement, Ember tracks the hot set at runtime.
+
+    We implement Ember within NVIDIA's open-source UVM driver for unmodified applications and as a userspace variant on stock CUDA. At 1.5x  oversubscription, it is 6.8-10.6x faster than UVM on six applications across three PCIe GPUs, and finishes the SSB using GPU Databases 1.5x - 2.3x faster at sizes where manual placement cannot run at all.
+  references: |-
+    - [ARIADNE: Adaptive UVM Management for Efficient GPU Memory Oversubscription](https://doi.ieeecomputersociety.org/10.1109/HPCA68181.2026.11408564)
+    - [HELM: Characterizing Unified Memory Accesses to Improve GPU Performance under Memory Oversubscription](https://dl.acm.org/doi/10.1145/3712285.3759812)
+    - [A Study of the Fundamental Performance Characteristics of GPUs and CPUs for Database Analytics](https://doi.org/10.48550/arXiv.2003.01178)
+
+michail-georgoulakis:
+  abstract: |-
+    Cloud-based analytics now exposes an increasingly vast space of design choices. Key axes include provisioning (static vs. ephemeral), caching (capacity, tiering), scheduling (admission thresholds, parallelism), and pricing (reserved, on-demand, spot); each choice materially affects cost and performance. To navigate this complexity without deploying large-scale infrastructure, we present CloudGlide, a white-box simulation framework for systematically exploring cloud data analytics trade-offs. CloudGlide pairs a queueing-theoretic model with a discrete-event simulator (DES), ingesting real-world workload traces to provide cost and latency predictions under diverse configurations. Validated on industry traces and standard benchmarks, CloudGlide approximates behavior across existing architectures and supports rapid what-if analyses along the above axes, all without the prohibitive costs of live deployments.
+  references: |-
+    - [CloudGlide: Deconstructing the Landscape of Cloud-Based Analytics (PDF)](https://db.in.tum.de/~georgoulakis/papers/p2556-georgoulakis.pdf)
+
+tianru-zhang:
+  abstract: |-
+    Modern data systems employ a diverse range of storage devices, from high-performance, expensive SSDs to cost-effective, high-capacity HDDs. A multi-tier storage system arranges these devices in a hierarchy: upper tiers are fast, small, and expensive, while lower tiers are slow, large, and cheap. The performance of such a system depends on how data are distributed across tiers. As access patterns change, a fixed placement soon becomes ineffective. Migration is therefore essential to maintain an effective placement, by promoting frequently accessed data and demoting infrequently accessed data. Each move consumes bandwidth and writes, so the problem is to decide, as the workload changes, when a migration is worth its cost. Classical rule-based policies often lack the flexibility to handle complex workloads and fail to account for hardware-specific properties. Reinforcement learning provides a natural model of this decision: the hierarchy is the environment, a migration is an action, and response time is the reward. This talk presents our work, ranging from a file-level hierarchical storage management policy to ReStore, a page-level policy for database systems, together with an interactive demonstration in which the audience can vary workloads and device settings and compare ReStore with common migration policies.
+  references: |-
+    - [ReStore: A Reinforcement Learning Approach for Data Migration in Multi-Tiered Storage](https://doi.org/10.1145/3802104)
+    - [ReStore-in-Action: Adaptive Multi-Tier Storage Management via Intelligent Data Migration Policy](https://doi.org/10.14778/3827998.3828101)
+    - [Autonomous Hierarchical Storage Management via Reinforcement Learning (PDF)](https://www.vldb.org/2024/files/phd-workshop-papers/vldb_phd_workshop_paper_id_6.pdf)
+
+tobias-gotz:
+  abstract: |-
+    Open Table Formats (OTFs) enable interoperability across systems by using object stores as a shared storage layer. They support OTF HTAP, in which complex queries execute concurrently with updates on the object store. However, existing OTFs provide transactional guarantees only for single-table transactions. Supporting transactions that access multiple tables typically requires external coordination services, which compromise interoperability and deployment independence. In this paper, we show that this trade-off is unnecessary. We present OTF-native mechanisms for multi-table atomicity, consistency, and isolation that rely solely on object-store primitives. We realize them in LakeVilla, a prototype that provides full ACID transactions while remaining compatible with existing OTF deployments. Our evaluation combines formal verification, extensive benchmarks, and an interoperability case study with Trino, showing that LakeVilla delivers strong transactional guarantees with low overhead, scalable concurrency, and compatibility with existing analytics engines.
+  references: |-
+    - [Interoperable ACID Transactions for Open Table Formats (PDF)](https://www.vldb.org/pvldb/vol19/p3216-goetz.pdf)
+
+dimitrios-stavrakakis:
+  abstract: |-
+    Privacy regulations such as the General Data Protection Regulation (GDPR) impose strict requirements on how personal data is stored, processed, and audited. While key-value stores (KVS) are widely used in latency-sensitive applications, their simple data model and untrusted cloud deployment environments make GDPR compliance particularly challenging. Existing approaches require invasive code modifications, impose high performance overheads, or overlook the integrity of compliance mechanisms themselves.
+
+    In this talk we present GDPRuler, a trusted middleware system that enables verifiable GDPR compliance for KVS on untrusted clouds without modifying their codebase. GDPRuler deploys atrusted GDPR monitor inside a Confidential Virtual Machine (CVM), which enforces GDPR policies, manages compliance metadata, and maintains tamper-evident audit logs. A declarative policy language translates core GDPR obligations into enforceable runtime rules. To ensure efficiency, GDPRuler encodes metadata compactly within KV records, builds dedicated metadata indexes for GDPR-specific queries, and logs only compliance-relevant events in a space-efficient format. We implement GDPRuler as a transparent proxy for unmodified Redis and RocksDB deployments. Evaluation with YCSB and GDPR-inspired workloads shows that GDPRuler enforces core compliance guarantees with low overheads: GDPRuler achieves≈61% of native KVS throughput with the CVM environment contributing 28%-32% of it, metadata storage overhead remains below 20%, and GDPR queries benefit from 13-182x speedup through metadata indexing. By embedding verifiable policy enforcement into a trusted middleware layer, GDPRuler offers a practical path toward GDPR-compliant KVS on untrusted cloud infrastructures.
+  references: |-
+    - [GDPRuler preprint (PDF)](https://arxiv.org/pdf/2606.05423)
+    - [CCS 2026 accepted papers](https://www.sigsac.org/ccs/CCS2026/program/accepted-papers.html)
+
+andreas-weiler:
+  abstract: |-
+    Digital transformation at the local level is increasingly reflected in the online presence of municipalities, yet systematically extracting and structuring this information at scale remains challenging. Our interdisciplinary DIGILOG project (<https://www.digilog-project.org/>) addresses this challenge by combining survey and case-study evidence with large-scale web crawling and scraping to investigate digital transformation across European municipalities.
+
+    This talk focuses on the data engineering and information retrieval pipeline developed for the project. Starting from heterogeneous municipal websites, we collect, process, and transform web content into structured research data. The pipeline addresses challenges including heterogeneous website structures, multilingual content, dynamic pages, noisy and incomplete information, and the identification of relevant content within large collections of web pages. Particular attention is given to information extraction and retrieval: how can relevant evidence about digital services, technologies, and administrative practices be reliably identified and transformed into analyzable data?
+
+    Based on our experience, we discuss methodological trade-offs between scalability, automation, data quality, and interpretability. We further reflect on how crawling and extraction strategies affect downstream research and how automated approaches can complement more traditional data-collection methods. The talk provides practical insights into building reproducible web-based data pipelines for large-scale empirical research.
+  references: |-
+    - [Website Segmentation Beyond Structure: A Benchmark on Functional and Digital Maturity Classes](https://doi.org/10.1007/978-3-032-21300-6_14)
+    - [WebClasSeg-25: A Dual-Classified Webpage Segmentation Dataset](https://dl.acm.org/doi/10.1145/3726302.3730309)
+    - [Benchmarking Website Embedding Methods for Public-Sector Analysis](https://link.springer.com/article/10.1007/s10844-025-00954-4)
+    - [Towards Website X-Ray for Europe’s Municipalities](https://doi.org/10.1007/978-3-031-78090-5_11)
+    - [DIGILOG: Towards a Monitoring Platform for Digital Transformation of European Communities](https://doi.org/10.21256/zhaw-30792)
+    - [Foundations of Intelligent Systems (ISMIS 2024 proceedings)](https://doi.org/10.1007/978-3-031-62700-2)
+    - [DIGILOG project website](https://www.digilog-project.org/)
+
+luisa-neubauer:
+  abstract: |-
+    LLM-based compression can shrink natural text by about 7x. But can a language model still reliably compress text when strings are unusual or deliberately chosen to make the LLM fail?
+
+    In our work, we show why the obvious adversarial test can mislead: even when an adversary makes prediction for the LLM harder by choosing tokens that are highly unlikely, those tokens may each represent many source bytes. The final bitstream can still shrink. We separate the effects of tokenisation buffering and prediction, then introduce an attack that targets coding cost per source byte. On the codec we evaluate, it produces output 44% larger than the input.
+
+    Robust compression must also be fast enough to use. In our published ADMS study, we compare Transformers, vLLM, and TensorRT-LLM for lossless text compression and optimise the path from model scores to arithmetic coding. Our optimisations accelerate the Transformers implementation by 18.84x relative to its baseline while preserving superior compression. Conventional codecs remain much faster, making cold database text the most plausible use case today. Together, the studies show why practical LLM compression must be evaluated for both adversarial robustness and end-to-end throughput.
+  references: |-
+    - [High-Throughput LLM-Based Compression and What It Takes (PDF)](https://www.vldb.org/2026/Workshops/VLDB-Workshops-2026/ADMS/ADMS26_3.pdf)
+
+leonard-traeger:
+  abstract: |-
+    Dataset discovery requires retrieving relevant tables from large collections of relational data given a natural-language input, yet most language models are designed for unstructured text rather than structured databases. As a result, existing retrieval approaches underutilize table-specific signals such as schema organization, value distributions, and relational context. We present TABERTA, a unified retrieval framework for dataset discovery that adapts a bi-encoder language model to relational data by fine-tuning it on serialized representations of tables. The framework combines three structure-aware table serialization views, multiple retrieval-oriented fine-tuning objectives, and an offline to-online approximate nearest-neighbour retrieval pipeline. Using WikiDBs, a large corpus of multi-table relational schemas, we fine-tune the language encoder to diverse structural patterns using optimized strategies that serialize schema and table content. Because both natural-language queries and serialized tables are encoded by the same fine-tuned model, they share a common embedding space, enabling effective semantic matching between queries and tables. Across benchmarks, TABERTA improves table retrieval by up to 60% while producing compact 768-dimensional embeddings and reducing offline indexing costs in terms of pipeline time and index size.
+  references: |-
+    - [TABERTA: A Language Model for Dataset Discovery](https://doi.org/10.48786/edbt.2027.02)
+
+dominique-hausler:
+  abstract: |-
+    Property Graphs allow flexible data modelling without a pre-defined schema while still holding an implicit schema that must adapt to changing requirements. Consequently, schema evolution is a necessity throughout agile development cycles. Since schema transformation closely relates to schema evolution by making the evolutionary process between source and target schemas explicit [1], we address both processes. Our evolution language GEO [2] captures the evolutionary process in both cases, extending established operations with transform for node-to-edge and edge-to-node transitions and data-level operations to detect migration inconsistencies.
+
+    However, direct data insertion in schema-less databases can introduce unintentional heterogeneity. Thus, our Graph Data Profiles characterize variations and data dependencies, enabling impact assessment for evolution and transformation while supporting user-informed cleaning and evolution decisions that preserve intentional structural variations [3]. Since heterogeneity may be intentional, schema evolution must distinguish whether all data or only subsets should evolve. Our ongoing work on conditional schema evolution uses integrated filters for subset evolution, a requirement in schema-less databases. Graph-specific evolution mechanisms form the basis for multi-model integration, where evolution must preserve inter-model joins captured by inclusion dependencies across relational, document and graph data.
+  references: |-
+    1. [Hausler, D.; Klettke, M.; Störl, U.: A Language for Graph Database Evolution and its Implementation in Neo4j. ER Companion, 2023](https://ceur-ws.org/Vol-3618/forum_paper_8.pdf)
+    2. [Hausler, D. et al.: Model-Driven Schema Transformation for Graph Databases. ER, 2025](https://link.springer.com/chapter/10.1007/978-3-032-08623-5_17)
+    3. [Hausler, D.; Klettke, M.: Heterogeneity Detection and Comparison for Cost-Aware Graph Schema Evolution and Transformation. EDBT/ICDT Workshops, 2026](https://ceur-ws.org/Vol-4192/TGD-paper5.pdf)
+
+quirin-koller:
+  abstract: |-
+    System tests for databases have two competing challenges: either they are not realistic enough because they don't use production data, or they run on sensitive data that should not be available in a test environment.
+
+    Our Database Systhesizer analyses a source database and creates a synthetic database which is structurally similar without containing confidential data.
+
+    First, the program creates a human readable JSON file that describes the source database without exposing any sensitive data.
+
+    Next, the user may review the file to ensure the analysis results contain no confidential information.
+
+    Finally, this file serves as input to create a synthetic database, usually on a different machine or cluster. Depending on the data type of the original column, our Database Synthesizer stores different statistical descriptive data. This can be a Numpy approximation function for a numerical column or the average string length for a string column.
+
+    Our Database Synthesizer offers several parameters to adjust the tradeoff between confidentiality and similarity. Finding the right balance is crucial.
+
+    The project uses TPCH tests to determine how comparable the original and synthesized databases are in performance tests. The thesis covers the challenges with creating structurally similar synthetic data and the tool implementation.
