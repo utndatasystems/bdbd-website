@@ -103,6 +103,12 @@ announcements:
 
   <section class="home-section">
     <h2>Supporters</h2>
+    <p>We are very grateful to <a href="https://www.siemens-stiftung.org/">Siemens Stiftung</a> for its generous support with the venue. That support made it possible to host Bavarian Database Day 2026 at this location.</p>
+    <div class="mx-auto d-block col-sm-5 my-5">
+      <a href="https://www.siemens-stiftung.org/">
+      {% include figure.liquid loading="eager" path="assets/img/siemens-stiftung-logo.svg" alt="Siemens Stiftung" class="img-fluid" %}
+      </a>
+    </div>
     <div class="mx-auto d-block col-sm-5 my-5">
       <a href="http://tumuchdata.club/">
       {% include figure.liquid loading="eager" path="assets/img/tumuchdata.png" alt="TUMuchData" class="img-fluid" %}
