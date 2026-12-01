@@ -101,6 +101,10 @@ leonard-traeger:
   references: |-
     - [TABERTA: A Language Model for Dataset Discovery](https://doi.org/10.48786/edbt.2027.02)
 
+mihail-stoian:
+  abstract: |-
+    Compression is a fundamental tool in data management. Today’s compression schemes are generally designed by hand to apply to many different types of data (e.g., run length encoding or arithmetic encoding), leading to a zoo of general-purpose algorithms which work well for many datasets, but may not be optimal for any specific dataset. Inspired by recent advancements in agentic coding, we propose synthesizing custom-tailored data compression algorithms on a per-dataset basis. Unlike prior work using agents to synthesize database components, a data-specific compression algorithm can be fully verified at construction time, alleviating most correctness concerns. Modern file formats, like AnyBlox and F3, allow including the synthesized code alongside the data itself. Experimentally, we show that our synthesis agent can expand the compression-factor/decompression-speed Pareto front, outperforming general-purpose methods by nearly 2× in compression factor.
+
 dominique-hausler:
   abstract: |-
     Property Graphs allow flexible data modelling without a pre-defined schema while still holding an implicit schema that must adapt to changing requirements. Consequently, schema evolution is a necessity throughout agile development cycles. Since schema transformation closely relates to schema evolution by making the evolutionary process between source and target schemas explicit [1], we address both processes. Our evolution language GEO [2] captures the evolutionary process in both cases, extending established operations with transform for node-to-edge and edge-to-node transitions and data-level operations to detect migration inconsistencies.

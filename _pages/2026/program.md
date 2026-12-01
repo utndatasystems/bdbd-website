@@ -210,6 +210,7 @@ nav_order: 2
         <h3 class="program-talk-title">The Case for Synthesized Data Compression</h3>
         <p class="program-talk-byline"><span class="program-talk-speaker">Mihail Stoian</span> <span class="program-talk-affiliation">University of Technology Nuremberg</span></p>
         <div class="program-talk-actions">
+          {% include program_abstract.liquid talk="mihail-stoian" %}
           <p class="program-talk-slides"><a href="{{ '/assets/pdf/presentation-slides-2026/stoian_synthesized-compression.pdf' | relative_url }}">Slides (PDF)</a></p>
         </div>
       </li>
