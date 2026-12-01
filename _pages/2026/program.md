@@ -225,6 +225,7 @@ nav_order: 2
         <p class="program-talk-byline"><span class="program-talk-speaker">Dominique Hausler</span> <span class="program-talk-affiliation">University of Regensburg</span></p>
         <div class="program-talk-actions">
           {% include program_abstract.liquid talk="dominique-hausler" %}
+          <p class="program-talk-slides"><a href="{{ '/assets/pdf/presentation-slides-2026/Opportunitites_and_Challenges_in_Evolving_Graph_Databases.pdf' | relative_url }}">Slides (PDF)</a></p>
         </div>
       </li>
       <li class="program-talk">
